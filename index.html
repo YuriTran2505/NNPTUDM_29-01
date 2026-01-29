@@ -6,9 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Bootstrap -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<div class="container mt-4">
+  <style>
+    .deleted td { text-decoration: line-through; opacity: 0.6; }
+    body { padding-bottom: 40px; }
+  </style>
+  </head>
+  <body>
+
+  <div class="container mt-4">
 
   <h3 class="mb-3">📦 Quản lý sản phẩm</h3>
 
@@ -30,6 +37,10 @@
             <option value="desc">Giá giảm dần</option>
         </select>
     </div>
+  </div>
+
+  <div class="mb-3">
+    <button class="btn btn-primary" onclick="createPostPrompt()">➕ Thêm sản phẩm</button>
   </div>
 
   <div class="table-responsive">
