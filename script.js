@@ -1,4 +1,4 @@
-const apiUrl = "https://raw.githubusercontent.com/YuriTran2505/NNPTUDM_29-01/main/db.json";
+const apiUrl = "db.json";
 
 fetch(apiUrl)
   .then(res => {
