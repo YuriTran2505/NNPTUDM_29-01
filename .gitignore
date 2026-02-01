@@ -1,0 +1,13 @@
+# 1. Node.js Dependencies
+node_modules/
+
+# 2. System Files
+.DS_Store
+Thumbs.db
+
+# 3. Logs
+*.log
+npm-debug.log*
+
+# 4. IDE Configurations
+.vscode/

@@ -1,70 +1,477 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <title>Bảng quản lý sản phẩm</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý Bài viết</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <style>
+      :root {
+        --primary: #0d6efd;
+        --secondary: #6c757d;
+        --success: #198754;
+        --danger: #dc3545;
+        --warning: #ffc107;
+        --info: #0dcaf0;
+        --dark: #212529;
+        --light: #f8f9fa;
+      }
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-  <style>
-    .deleted td { text-decoration: line-through; opacity: 0.6; }
-    body { padding-bottom: 40px; }
-  </style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px 0;
+        color: #333;
+      }
+
+      .navbar-custom {
+        background: linear-gradient(90deg, #0d6efd 0%, #0dcaf0 100%);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        padding: 15px 0;
+        margin-bottom: 30px;
+      }
+
+      .navbar-brand {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: white !important;
+      }
+
+      .navbar-brand i {
+        margin-right: 10px;
+      }
+
+      .container-main {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        color: white;
+        font-weight: 700;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      h2 {
+        color: #0d6efd;
+        font-weight: 600;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #0d6efd;
+        padding-bottom: 10px;
+      }
+
+      h3 {
+        color: #333;
+        font-weight: 600;
+      }
+
+      .form-section {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        transition: all 0.3s ease;
+      }
+
+      .form-section:hover {
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        transform: translateY(-2px);
+      }
+
+      .form-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+
+      input[type="text"] {
+        padding: 10px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+      }
+
+      input[type="text"]:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+        outline: none;
+      }
+
+      input[type="text"][readonly] {
+        background-color: #f0f0f0;
+        cursor: not-allowed;
+      }
+
+      input[type="button"],
+      input[type="submit"] {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      input[type="button"]:not([style*="background"]),
+      input[type="submit"] {
+        background-color: #0d6efd;
+        color: white;
+      }
+
+      input[type="button"]:not([style*="background"]):hover,
+      input[type="submit"]:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+      }
+
+      input[style*="background-color: #6c757d"] {
+        background-color: #6c757d !important;
+      }
+
+      input[style*="background-color: #6c757d"]:hover {
+        background-color: #5a6268 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(90, 98, 104, 0.3);
+      }
+
+      input[style*="background-color: #dc3545"] {
+        background-color: #dc3545 !important;
+      }
+
+      input[style*="background-color: #dc3545"]:hover {
+        background-color: #c82333 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+      }
+
+      /* Bảng dữ liệu */
+      .table-container {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        margin-bottom: 25px;
+      }
+
+      table {
+        margin-bottom: 0;
+        width: 100%;
+      }
+
+      table thead {
+        background: linear-gradient(90deg, #0d6efd 0%, #0dcaf0 100%);
+      }
+
+      table th {
+        color: white;
+        padding: 15px;
+        font-weight: 600;
+        border: none;
+        text-align: left;
+      }
+
+      table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #e0e0e0;
+        vertical-align: middle;
+      }
+
+      table tbody tr {
+        transition: all 0.3s ease;
+      }
+
+      table tbody tr:hover {
+        background-color: #f8f9fa;
+      }
+
+      table tbody tr.deleted {
+        opacity: 0.6;
+        background-color: #fff5f5;
+      }
+
+      table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .btn-action {
+        padding: 6px 12px;
+        margin: 4px;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background-color: #0d6efd;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #0056b3;
+        transform: translateY(-1px);
+      }
+
+      .btn-danger {
+        background-color: #dc3545;
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background-color: #c82333;
+        transform: translateY(-1px);
+      }
+
+      .btn-warning {
+        background-color: #ffc107;
+        color: #333;
+      }
+
+      .btn-warning:hover {
+        background-color: #ffb800;
+        transform: translateY(-1px);
+      }
+
+      .btn-success {
+        background-color: #198754;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background-color: #146c43;
+        transform: translateY(-1px);
+      }
+
+      .status-text {
+        display: inline-block;
+        padding: 6px 12px;
+        background-color: #e9ecef;
+        color: #495057;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      /* Chi tiết bài viết */
+      #post-detail {
+        display: none;
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-top: 30px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        border-left: 5px solid #0d6efd;
+      }
+
+      #post-detail.show {
+        display: block;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .comment-form {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 20px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .form-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        input[type="text"],
+        input[type="button"],
+        input[type="submit"] {
+          width: 100%;
+        }
+
+        table {
+          font-size: 0.9rem;
+        }
+
+        table th,
+        table td {
+          padding: 10px 8px;
+        }
+
+        .btn-action {
+          padding: 4px 8px;
+          font-size: 0.75rem;
+        }
+      }
+    </style>
   </head>
+
   <body>
+    <!-- Navbar -->
+    <nav class="navbar-custom">
+      <div class="container-main">
+        <div class="navbar-brand">
+          <i class="bi bi-pencil-square"></i>
+          Quản lý Bài viết
+        </div>
+      </div>
+    </nav>
 
-  <div class="container mt-4">
+    <div class="container-main">
+      <h1>
+        <i class="bi bi-book"></i>
+        Hệ Thống Quản Lý Bài Viết Blog
+      </h1>
 
-  <h3 class="mb-3">📦 Quản lý sản phẩm</h3>
+      <!-- Form nhập bài viết -->
+      <div class="form-section">
+        <h2>
+          <i class="bi bi-plus-circle"></i>
+          Thêm/Chỉnh Sửa Bài Viết
+        </h2>
+        <div class="form-row">
+          <input
+            type="text"
+            placeholder="ID (Tự động)"
+            id="id_txt"
+            readonly
+            style="width: 80px"
+          />
+          <input
+            type="text"
+            placeholder="Tiêu đề bài"
+            id="title_txt"
+            style="flex: 1; min-width: 300px"
+          />
+          <input
+            type="text"
+            placeholder="Lượt xem"
+            id="views_txt"
+            style="width: 100px"
+          />
+          <input type="button" class="btn-action btn-primary" value="💾 Lưu bài" onclick="Save()" />
+          <input
+            type="button"
+            class="btn-action"
+            value="🗑️ Xóa"
+            onclick="
+              document.getElementById('id_txt').value = '';
+              document.getElementById('title_txt').value = '';
+              document.getElementById('views_txt').value = '';
+            "
+            style="background-color: #6c757d; color: white"
+          />
+        </div>
+      </div>
 
-  <div class="row mb-3">
-    <div class="col-md-6">
-      <input
-        type="text"
-        class="form-control"
-        placeholder="🔍 Tìm theo tên sản phẩm..."
-        oninput="searchByName(this.value)">
+      <!-- Danh sách bài viết -->
+      <div>
+        <h2>
+          <i class="bi bi-list-ul"></i>
+          Danh Sách Bài Viết
+        </h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 60px">ID</th>
+                <th style="flex: 1">Tiêu đề</th>
+                <th style="width: 100px">Lượt xem</th>
+                <th style="width: 280px">Hành Động</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Chi tiết bình luận -->
+      <div id="post-detail">
+        <h2>
+          <i class="bi bi-chat-dots"></i>
+          Bình Luận cho Bài Viết ID: <span id="display_post_id"></span>
+        </h2>
+        <input type="hidden" id="current_post_id_hidden" />
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 60px">ID</th>
+                <th style="flex: 1">Nội Dung Bình Luận</th>
+                <th style="width: 180px">Hành Động</th>
+              </tr>
+            </thead>
+            <tbody id="comments-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Form bình luận -->
+        <div class="comment-form">
+          <h3>
+            <i class="bi bi-plus-circle"></i>
+            Thêm/Sửa Bình Luận
+          </h3>
+          <div class="form-row" style="margin-top: 15px">
+            <input
+              type="text"
+              placeholder="ID (Tự động)"
+              id="comment_id_txt"
+              readonly
+              style="width: 80px"
+            />
+            <input
+              type="text"
+              placeholder="Nhập bình luận..."
+              id="comment_text_txt"
+              style="flex: 1; min-width: 300px"
+            />
+            <input type="button" class="btn-action btn-primary" value="📤 Đăng bình luận" onclick="SaveComment()" />
+            <input
+              type="button"
+              class="btn-action"
+              value="❌ Đóng"
+              onclick="
+                document.getElementById('post-detail').classList.remove('show')
+              "
+              style="background-color: #dc3545; color: white"
+            />
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="col-md-6">
-        <!-- SẮP XẾP -->
-        <select class="form-select mt-2" onchange="sortBy(this.value)">
-            <option value="clear">Sắp xếp</option>
-            <option value="nameAsc">Tên A → Z</option>
-            <option value="nameDesc">Tên Z → A</option>
-            <option value="asc">Giá tăng dần</option>
-            <option value="desc">Giá giảm dần</option>
-        </select>
-    </div>
-  </div>
 
-  <div class="mb-3">
-    <button class="btn btn-primary" onclick="createPostPrompt()">➕ Thêm sản phẩm</button>
-  </div>
-
-  <div class="table-responsive">
-    <table class="table table-bordered table-hover align-middle">
-      <thead class="table-dark">
-        <tr>
-          <th>#</th>
-          <th>Hình ảnh</th>
-          <th>Tên sản phẩm</th>
-          <th>Danh mục</th>
-          <th>Giá</th>
-          <th>Hành động</th>
-        </tr>
-      </thead>
-      <tbody id="productList">
-      </tbody>
-    </table>
-  </div>
-
-  <p class="text-end fw-bold">
-    Tổng sản phẩm: <span id="productCount">0</span>
-  </p>
-</div>
-
-<script src="script.js"></script>
-</body>
+    <script src="Main.js"></script>
+  </body>
 </html>
